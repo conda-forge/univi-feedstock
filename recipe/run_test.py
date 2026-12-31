@@ -9,7 +9,7 @@ from univi import (ClassHeadConfig, ModalityConfig, UniVIConfig, UniVIMultiModal
                    predict_feature_perturbation, make_loader, stack_embeddings,
                    load_scnmt_gastrulation_genebody_triplet)
 
-assert univi.__version__ == "1.2.1"
+assert univi.__version__ == "1.2.2"
 torch.set_num_threads(1)
 model = UniVIMultiModalVAE(UniVIConfig(
     latent_dim=3, encoder_batchnorm=False, decoder_batchnorm=True,
@@ -28,3 +28,8 @@ with tempfile.TemporaryDirectory() as directory:
     assert metadata["check"] == "conda-forge"
 print("UniVI public API and reference bundle checks passed.")
 # END UNIVI RELEASE API CHECK
+
+# Verify bundled Multiome dataset versions without network access.
+import univi.datasets as uds
+assert uds.dataset_info('pbmc_multiome_10k')['doi'] == '10.5281/zenodo.25803154'
+assert uds.dataset_info('pbmc_multiome_10k_v1_0_0')['doi'] == '10.5281/zenodo.19581816'

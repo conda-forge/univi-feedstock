@@ -1,5 +1,5 @@
 {% set name = "univi" %}
-{% set version = "1.2.1" %}
+{% set version = "1.2.2" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 1128a3ab54a681fbbebbd7211f4e164bfa5a647846ccbf4d2176bf644d4c9365
+  sha256: 8f0663f60a264178ffd59f6e6d15ae095d2232a6d7dcd229775ae6be124cf1c1
 
 build:
   number: 0
